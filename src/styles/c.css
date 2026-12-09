@@ -11,13 +11,8 @@ html:has(.design-c) { scroll-behavior: smooth; }
 @media (max-width: 720px) { .design-c .c-header { padding-top: 1.1rem; padding-bottom: .9rem; } .design-c { --hh: 6.5rem; } }
 
 /* HOME hero: one big image */
-.c-hero { min-height: calc(100svh - var(--hh)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; padding: 1rem var(--pad) 3rem; }
-.c-hero-img { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - var(--hh) - 9rem); }
-.c-links { display: flex; gap: clamp(1.75rem, 6vw, 4.5rem); font-family: 'Cormorant Garamond', 'Zen Kaku Gothic New', serif; font-style: italic; font-size: 1.35rem; line-height: 1; letter-spacing: .04em; }
-.c-links a { display: flex; align-items: center; gap: .8rem; color: var(--charcoal); }
-.c-links a::after { content: ''; width: 2rem; height: 1px; background: currentColor; transition: width .35s ease; }
-.c-links a:hover::after { width: 3.25rem; }
-@media (max-width: 560px) { .c-links { gap: 1.5rem; font-size: 1.15rem; } .c-links a::after { width: 1rem; } .c-links a:hover::after { width: 1.5rem; } }
+.c-hero { min-height: calc(100svh - var(--hh)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem var(--pad) 3rem; }
+.c-hero-img { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - var(--hh) - 5rem); }
 
 /* ABOUT band (beige) */
 .c-about { scroll-margin-top: calc(var(--hh) - 1rem); background: var(--beige); margin-top: clamp(3rem, 8vh, 6rem); padding: clamp(4.5rem, 12vh, 9rem) var(--pad); }

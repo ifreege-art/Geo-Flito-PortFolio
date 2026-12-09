@@ -12,9 +12,7 @@ html:has(.design-c) { scroll-behavior: smooth; }
 
 /* HOME hero: one big image */
 .c-hero { min-height: calc(100svh - var(--hh)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; padding: 1rem var(--pad) 3rem; }
-.c-hero .tile { width: auto; display: inline-block; line-height: 0; }
-.c-hero .tile img { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - var(--hh) - 9rem); transition: opacity .5s ease; }
-.c-hero .tile:hover img { opacity: .9; }
+.c-hero-img { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - var(--hh) - 9rem); }
 .c-links { display: flex; gap: clamp(1.75rem, 6vw, 4.5rem); font-family: 'Cormorant Garamond', 'Zen Kaku Gothic New', serif; font-style: italic; font-size: 1.35rem; line-height: 1; letter-spacing: .04em; }
 .c-links a { display: flex; align-items: center; gap: .8rem; color: var(--charcoal); }
 .c-links a::after { content: ''; width: 2rem; height: 1px; background: currentColor; transition: width .35s ease; }
@@ -38,11 +36,13 @@ html:has(.design-c) { scroll-behavior: smooth; }
 @media (max-width: 800px) { .c-about-inner { grid-template-columns: 1fr; } .c-about .portrait { max-width: 15rem; } }
 .design-c .a-footer { padding-top: 3rem; }
 
-/* WORKS / ILLUSTRATION: A's regular grid with a gentle stagger */
-@media (min-width: 561px) {
-  .design-c .a-grid--works { row-gap: clamp(2rem, 4vw, 4rem); }
-  .design-c .a-grid--works > :nth-child(even) { margin-top: clamp(3rem, 8vw, 7rem); }
-}
+/* WORKS: a single column, each image at its own aspect ratio */
+.c-col { display: flex; flex-direction: column; align-items: center; gap: clamp(4rem, 10vw, 8rem); }
+.c-col .tile { width: auto; display: block; line-height: 0; max-width: min(100%, 900px); }
+.c-col .tile img { width: auto; height: auto; max-width: 100%; max-height: 88svh; transition: opacity .4s ease; }
+.c-col .tile:hover img { opacity: .9; }
+
+/* ILLUSTRATION: A's regular grid with a gentle stagger */
 @media (min-width: 901px) {
   .design-c .a-grid--illust > :nth-child(3n + 2) { margin-top: 2.75rem; }
 }

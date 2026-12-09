@@ -92,6 +92,8 @@ const items = [
   ['v01', 1920, 1080], ['v02', 1080, 1920], ['v03', 1920, 1080], ['v04', 1920, 1080],
   // ABOUT
   ['about', 1200, 1500],
+  // HOME hero (landscape)
+  ['hero', 2400, 1350],
 ];
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);

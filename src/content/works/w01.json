@@ -1,0 +1,14 @@
+{
+  "category": "WORKS",
+  "subcategory": "IMAGE",
+  "order": 1,
+  "featured": true,
+  "media": [
+    {
+      "src": "/placeholders/w01.svg",
+      "width": 1200,
+      "height": 1600,
+      "type": "image"
+    }
+  ]
+}

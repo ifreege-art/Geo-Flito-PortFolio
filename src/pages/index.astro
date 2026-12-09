@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+const designs = [
+  { id: 'a', name: 'DESIGN A', sub: 'Clean Minimal Gallery' },
+  { id: 'b', name: 'DESIGN B', sub: 'Soft Editorial Gallery' },
+];
+const pages = [['', 'HOME'], ['/works', 'WORKS'], ['/illustration', 'ILLUSTRATION'], ['/about', 'ABOUT']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Design Preview</title>
+    <style>
+      body { font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: .06em; padding: 4rem 1.5rem; max-width: 56rem; margin: 0 auto; }
+      h1 { font-weight: 400; font-size: .8rem; letter-spacing: .24em; color: var(--gray); margin-bottom: 3rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 3rem; }
+      h2 { font-weight: 400; font-size: 1.3rem; letter-spacing: .1em; }
+      p { color: var(--gray); font-size: .85rem; margin: .25rem 0 1.5rem; }
+      li a { display: block; padding: .8rem 0; border-top: 1px solid var(--greige); font-size: .75rem; letter-spacing: .18em; }
+      li a:hover { padding-left: .5rem; }
+      li { transition: padding .2s; }
+      ul { border-bottom: 1px solid var(--greige); }
+    </style>
+  </head>
+  <body>
+    <h1>VISUAL PROTOTYPES</h1>
+    <div class="grid">
+      {designs.map((d) => (
+        <section>
+          <h2>{d.name}</h2>
+          <p>{d.sub}</p>
+          <ul>{pages.map(([path, label]) => <li><a href={`/preview/${d.id}${path}`}>{label}</a></li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </body>
+</html>

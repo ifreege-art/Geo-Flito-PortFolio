@@ -1,0 +1,26 @@
+---
+import Tile from '../Tile.astro';
+import Foot from './Foot.astro';
+import { getTiles } from '../../lib/works';
+const images = await getTiles('ILLUSTRATION', 'IMAGE');
+const videos = await getTiles('ILLUSTRATION', 'VIDEO');
+const deco = ['blk', '', '', 'blk g r', 'blk r', '', '', ''];
+---
+<main class="b-page" data-tabs>
+  <h1 class="sr-only">Illustration</h1>
+  <div class="b-switch" role="tablist">
+    <button role="tab" type="button" data-tab="image" aria-selected="true" id="tab-image" aria-controls="panel-image">Image</button><i aria-hidden="true">/</i><button role="tab" type="button" data-tab="video" aria-selected="false" tabindex="-1" id="tab-video" aria-controls="panel-video">Video</button>
+  </div>
+  <div role="tabpanel" data-panel="image" id="panel-image" aria-labelledby="tab-image">
+    <div class="b-masonry">
+      {images.map((t, i) => <div class="b-item"><Tile tile={t} index={i} eager={i < 3} /></div>)}
+    </div>
+  </div>
+  <div role="tabpanel" data-panel="video" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="b-flow">
+      {videos.map((t, i) => <div class={`b-item p${(i % 8) + 1} ${deco[i % 8]}`}><Tile tile={t} index={i} /></div>)}
+    </div>
+  </div>
+</main>
+<Foot />
+<script>import '../../scripts/tabs';</script>

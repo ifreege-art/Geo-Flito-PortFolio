@@ -1,0 +1,14 @@
+{
+  "category": "ILLUSTRATION",
+  "subcategory": "VIDEO",
+  "order": 1,
+  "media": [
+    {
+      "type": "video",
+      "poster": "/placeholders/v01.svg",
+      "width": 1920,
+      "height": 1080,
+      "embed": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+    }
+  ]
+}

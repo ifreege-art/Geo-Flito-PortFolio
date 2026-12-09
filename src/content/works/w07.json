@@ -1,0 +1,19 @@
+{
+  "category": "WORKS",
+  "subcategory": "IMAGE",
+  "order": 7,
+  "media": [
+    {
+      "src": "/placeholders/w07a.svg",
+      "width": 1200,
+      "height": 1500,
+      "type": "image"
+    },
+    {
+      "src": "/placeholders/w07b.svg",
+      "width": 1200,
+      "height": 1500,
+      "type": "image"
+    }
+  ]
+}

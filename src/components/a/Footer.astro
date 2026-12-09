@@ -1,0 +1,8 @@
+---
+import T from '../T.astro';
+import { site } from '../../lib/site';
+---
+<footer class="a-footer">
+  <p><T ja="お問い合わせ" en="Contact" />　<a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p>© {new Date().getFullYear()} {site.name}</p>
+</footer>

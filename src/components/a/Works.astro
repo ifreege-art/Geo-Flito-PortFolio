@@ -1,0 +1,11 @@
+---
+import Tile from '../Tile.astro';
+import { getTiles } from '../../lib/works';
+const tiles = await getTiles('WORKS');
+---
+<main class="a-gallery">
+  <h1 class="sr-only">Works</h1>
+  <div class="a-grid a-grid--works">
+    {tiles.map((t, i) => <Tile tile={t} index={i} eager={i < 2} />)}
+  </div>
+</main>

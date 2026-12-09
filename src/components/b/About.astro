@@ -1,0 +1,23 @@
+---
+import T from '../T.astro';
+import Foot from './Foot.astro';
+import { site } from '../../lib/site';
+---
+<main class="b-page">
+  <div class="b-about">
+    <h1>{site.name}</h1>
+    <div class="portrait"><img src="/placeholders/about.svg" width="1200" height="1500" alt="" /></div>
+    <div class="text">
+      <p class="bio"><T ja={site.about.ja} en={site.about.en} /></p>
+      <dl>
+        <dt>SNS</dt>
+        <dd>{site.sns.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.label}</a>)}</dd>
+        <dt><T ja="連絡先" en="Contact" /></dt>
+        <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        <dt><T ja="使用ソフト" en="Tools" /></dt>
+        <dd>{site.tools.join(' / ')}</dd>
+      </dl>
+    </div>
+  </div>
+</main>
+<Foot />

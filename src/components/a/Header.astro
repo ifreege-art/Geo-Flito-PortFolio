@@ -1,0 +1,14 @@
+---
+import '../../styles/a.css';
+import T from '../T.astro';
+import LangToggle from '../LangToggle.astro';
+import { nav, site } from '../../lib/site';
+const { current } = Astro.props as { current: string };
+---
+<header class="a-header">
+  <a class="a-logo" href="/preview/a">{site.name}</a>
+  <nav class="a-nav" aria-label="Main">
+    {nav.map((n) => <a href={`/preview/a${n.path}`} aria-current={current === n.key ? 'page' : undefined}><T ja={n.ja} en={n.en} /></a>)}
+    <LangToggle />
+  </nav>
+</header>

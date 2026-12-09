@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HomeA from '../../../components/a/Home.astro';
+import HomeB from '../../../components/b/Home.astro';
+export function getStaticPaths() { return [{ params: { design: 'a' } }, { params: { design: 'b' } }]; }
+const { design } = Astro.params as { design: 'a' | 'b' };
+---
+<Base design={design} current="home" subpath="">
+  {design === 'a' ? <HomeA /> : <HomeB />}
+</Base>

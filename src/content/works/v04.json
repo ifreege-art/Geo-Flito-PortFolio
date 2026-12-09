@@ -1,0 +1,14 @@
+{
+  "category": "ILLUSTRATION",
+  "subcategory": "VIDEO",
+  "order": 4,
+  "media": [
+    {
+      "type": "video",
+      "poster": "/placeholders/v04.svg",
+      "width": 1920,
+      "height": 1080,
+      "embed": "https://vimeo.com/1084537"
+    }
+  ]
+}

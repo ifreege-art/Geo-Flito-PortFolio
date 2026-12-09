@@ -1,0 +1,19 @@
+{
+  "category": "ILLUSTRATION",
+  "subcategory": "IMAGE",
+  "order": 4,
+  "media": [
+    {
+      "src": "/placeholders/i04a.svg",
+      "width": 1200,
+      "height": 1800,
+      "type": "image"
+    },
+    {
+      "src": "/placeholders/i04b.svg",
+      "width": 1200,
+      "height": 1800,
+      "type": "image"
+    }
+  ]
+}

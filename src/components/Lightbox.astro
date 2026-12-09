@@ -1,0 +1,13 @@
+---
+import T from './T.astro';
+---
+<div class="lb" data-lightbox role="dialog" aria-modal="true" hidden>
+  <div class="lb-stage" data-stage></div>
+  <button type="button" class="lb-btn lb-close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg><span class="sr-only"><T ja="閉じる" en="Close" /></span></button>
+  <button type="button" class="lb-btn lb-prev" data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg><span class="sr-only"><T ja="前へ" en="Previous" /></span></button>
+  <button type="button" class="lb-btn lb-next" data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg><span class="sr-only"><T ja="次へ" en="Next" /></span></button>
+  <div class="lb-count" data-count aria-live="polite"></div>
+</div>
+<script>
+  import '../scripts/lightbox';
+</script>

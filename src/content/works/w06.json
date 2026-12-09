@@ -1,0 +1,25 @@
+{
+  "category": "WORKS",
+  "subcategory": "IMAGE",
+  "order": 6,
+  "media": [
+    {
+      "src": "/placeholders/w06.svg",
+      "width": 1200,
+      "height": 1500,
+      "type": "image"
+    },
+    {
+      "type": "video",
+      "poster": "/placeholders/w06-v.svg",
+      "width": 1920,
+      "height": 1080,
+      "embed": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+    }
+  ],
+  "thumbnail": {
+    "src": "/placeholders/w06.svg",
+    "width": 1200,
+    "height": 1500
+  }
+}

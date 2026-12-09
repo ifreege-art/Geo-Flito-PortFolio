@@ -1,0 +1,8 @@
+---
+const { design, subpath } = Astro.props as { design: 'a' | 'b'; subpath: string };
+---
+<nav class="pv" aria-label="Design preview">
+  <span>PREVIEW</span>
+  <a href={`/preview/a${subpath}`} aria-current={design === 'a'}>A</a>
+  <a href={`/preview/b${subpath}`} aria-current={design === 'b'}>B</a>
+</nav>

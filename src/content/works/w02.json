@@ -1,0 +1,25 @@
+{
+  "category": "WORKS",
+  "subcategory": "IMAGE",
+  "order": 2,
+  "media": [
+    {
+      "src": "/placeholders/w02a.svg",
+      "width": 1600,
+      "height": 1200,
+      "type": "image"
+    },
+    {
+      "src": "/placeholders/w02b.svg",
+      "width": 1200,
+      "height": 1600,
+      "type": "image"
+    },
+    {
+      "src": "/placeholders/w02c.svg",
+      "width": 1400,
+      "height": 1400,
+      "type": "image"
+    }
+  ]
+}

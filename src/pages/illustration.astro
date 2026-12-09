@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { getTiles } from '../lib/works';
+const images = await getTiles('ILLUSTRATION', 'IMAGE');
+const videos = await getTiles('ILLUSTRATION', 'VIDEO');
+const sizes = '(min-width: 1280px) 400px, (min-width: 901px) 32vw, 50vw';
+---
+<Base current="illustration" title="ILLUSTRATION">
+  <main id="main" class="gallery" data-tabs>
+    <h1 class="sr-only">Illustration</h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" data-tab="image" aria-selected="true" id="tab-image" aria-controls="panel-image">IMAGE</button>
+      <button role="tab" type="button" data-tab="video" aria-selected="false" tabindex="-1" id="tab-video" aria-controls="panel-video">VIDEO</button>
+    </div>
+    <div role="tabpanel" data-panel="image" id="panel-image" aria-labelledby="tab-image">
+      <div class="grid">{images.map((t, i) => <Tile tile={t} index={i} sizes={sizes} eager={i < 3} />)}</div>
+    </div>
+    <div role="tabpanel" data-panel="video" id="panel-video" aria-labelledby="tab-video" hidden>
+      <div class="grid">{videos.map((t, i) => <Tile tile={t} index={i} sizes={sizes} />)}</div>
+    </div>
+  </main>
+</Base>
+<script>import '../scripts/tabs';</script>

@@ -1,13 +1,14 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Tile } from '../lib/works';
 import T from './T.astro';
-interface Props { tile: Tile; index: number; class?: string; sizes?: string; eager?: boolean }
-const { tile, index, class: cls = '', eager = false } = Astro.props;
-const data = tile.media.map(({ type, src, embed, poster, width, height, alt }) => ({ type, src, embed, poster, width, height, alt }));
-const { thumb } = tile;
+interface Props { tile: Tile; index: number; sizes: string; eager?: boolean }
+const { tile, index, sizes, eager = false } = Astro.props;
 ---
-<button type="button" class:list={['tile', cls]} data-lb data-media={JSON.stringify(data)} style={`--ar:${thumb.width}/${thumb.height}`}>
-  <img src={thumb.src} width={thumb.width} height={thumb.height} alt={tile.media[0].alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+<button type="button" class="tile" data-lb data-media={JSON.stringify(tile.slides)}>
+  {tile.thumb
+    ? <Picture src={tile.thumb} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <span class="tile-blank" style={`aspect-ratio:${tile.width}/${tile.height}`}></span>}
   {tile.isVideo && <span class="play" aria-hidden="true"></span>}
   <span class="sr-only"><T ja={`作品 ${index + 1} を拡大表示`} en={`View artwork ${index + 1}`} /></span>
 </button>

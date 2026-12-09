@@ -1,0 +1,131 @@
+# Decap CMS – content is stored in this GitHub repository; Netlify rebuilds the site on every publish.
+backend:
+  name: github
+  repo: ifreege-art/Geo-Flit-PortFolio
+  branch: main
+  # Auth uses Netlify's GitHub OAuth provider (no secret is stored in this repository or in the browser).
+  # If you use a custom domain, also add:  site_domain: <your-site>.netlify.app
+
+# Used only when running `npm run cms` locally (decap-server) – ignored on the deployed site.
+local_backend: true
+
+# Draft -> Ready -> Publish. A draft is kept on a separate branch and does not appear on the site until published.
+publish_mode: editorial_workflow
+
+media_folder: src/assets/images
+public_folder: ../../assets/images
+
+locale: ja
+site_url: /
+display_url: /
+logo_url: /favicon.svg
+
+collections:
+  - name: works
+    label: 作品（WORKS / ILLUSTRATION）
+    label_singular: 作品
+    folder: src/content/works
+    extension: json
+    format: json
+    create: true
+    identifier_field: id
+    slug: '{{id}}'
+    sortable_fields: [order, id, category]
+    view_filters:
+      - { label: WORKS, field: category, pattern: WORKS }
+      - { label: ILLUSTRATION, field: category, pattern: ILLUSTRATION }
+      - { label: 非公開, field: draft, pattern: true }
+    summary: '{{category}} / {{subcategory}} ・ 順 {{order}} ・ {{id}}'
+    fields:
+      - { name: id, label: 内部管理用ID, widget: string, hint: 半角英数字とハイフン（例 w11, character-2026）。作成後は変更しないでください }
+      - name: category
+        label: カテゴリ
+        widget: select
+        options: [WORKS, ILLUSTRATION]
+        default: WORKS
+      - name: subcategory
+        label: サブカテゴリ（ILLUSTRATION のみ使用）
+        widget: select
+        options: [IMAGE, VIDEO]
+        default: IMAGE
+        hint: WORKS は IMAGE のままにしてください。ILLUSTRATION で動画を載せる作品は VIDEO を選びます
+      - { name: order, label: 表示順, widget: number, value_type: int, min: 1, default: 100, hint: 小さい数字ほど先頭に表示されます。迷ったら大きい数字にして、あとで並べ替えてください }
+      - { name: group, label: 作品グループ, widget: string, required: false, hint: 同じグループ名の作品は、サイト上で1つのカルーセルにまとまります }
+      - { name: draft, label: 非公開（下書きのまま残す）, widget: boolean, default: false, hint: オンにするとサイトには表示されません }
+      - { name: thumbnail, label: サムネイル, widget: image, required: false, hint: 未設定のときは「画像」の先頭がサムネイルになります（動画のみの作品は動画のサムネイル画像） }
+      - name: images
+        label: 画像（複数選択できます）
+        widget: multiimage
+        required: false
+        public_prefix: ../../assets/images/
+        hint: 「ファイルを選択」で複数まとめてアップロードできます。ドラッグで並び替え。この順番でカルーセル表示されます
+      - name: videos
+        label: 動画（画像のあとに表示されます）
+        label_singular: 動画
+        widget: list
+        required: false
+        default: []
+        summary: '{{fields.embed}}{{fields.file}}'
+        hint: YouTube / Vimeo のURL、またはアップロードした動画ファイルのどちらかを入力します。大きな動画ファイルは YouTube / Vimeo の利用をおすすめします
+        fields:
+          - { name: embed, label: YouTube / Vimeo のURL, widget: string, required: false }
+          - { name: file, label: 動画ファイル（mp4 / webm）, widget: file, required: false, media_folder: /public/uploads/videos, public_folder: /uploads/videos }
+          - { name: poster, label: 動画のサムネイル画像, widget: image, required: false, hint: 一覧に表示される画像です。未設定だと灰色の枠になります }
+          - { name: aspect, label: 縦横比（サムネイル画像がないとき用）, widget: select, options: ['16:9', '9:16', '4:3', '3:4', '1:1'], default: '16:9' }
+      - name: title
+        label: タイトル
+        widget: object
+        required: false
+        fields:
+          - { name: ja, label: 日本語, widget: string, required: false }
+          - { name: en, label: English, widget: string, required: false }
+      - { name: year, label: 制作年, widget: string, required: false }
+      - name: description
+        label: 説明
+        widget: object
+        required: false
+        fields:
+          - { name: ja, label: 日本語, widget: text, required: false }
+          - { name: en, label: English, widget: text, required: false }
+
+  - name: settings
+    label: サイト設定
+    editor: { preview: false }
+    files:
+      - name: home
+        label: HOME の大きな画像
+        file: src/content/settings/home.json
+        format: json
+        fields:
+          - { name: hero, label: HOME に大きく表示する画像（横長推奨）, widget: image }
+          - { name: alt, label: 代替テキスト, widget: string, required: false }
+      - name: profile
+        label: プロフィール（名前・連絡先）
+        file: src/content/settings/profile.json
+        format: json
+        fields:
+          - { name: name, label: 名前（ロゴにも使われます）, widget: string }
+          - { name: email, label: メールアドレス, widget: string }
+          - name: description
+            label: サイトの説明文（検索結果・SNS共有用）
+            widget: object
+            fields:
+              - { name: ja, label: 日本語, widget: string, required: false }
+              - { name: en, label: English, widget: string, required: false }
+          - name: bio
+            label: 短いプロフィール
+            widget: object
+            fields:
+              - { name: ja, label: 日本語, widget: text, required: false }
+              - { name: en, label: English, widget: text, required: false }
+          - { name: portrait, label: プロフィール画像, widget: image, required: false }
+          - name: sns
+            label: SNSリンク
+            label_singular: SNS
+            widget: list
+            required: false
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: 表示名, widget: string }
+              - { name: href, label: URL, widget: string }
+          - { name: tools, label: 使用ソフト, widget: list, required: false, field: { name: tool, label: ソフト名, widget: string } }

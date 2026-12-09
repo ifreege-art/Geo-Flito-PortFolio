@@ -1,14 +1,15 @@
 {
+  "id": "v02",
   "category": "ILLUSTRATION",
   "subcategory": "VIDEO",
   "order": 2,
-  "media": [
+  "draft": false,
+  "images": [],
+  "videos": [
     {
-      "type": "video",
-      "poster": "/placeholders/v02.svg",
-      "width": 1080,
-      "height": 1920,
-      "src": "/placeholders/video/sample-portrait.mp4"
+      "file": "/uploads/videos/sample-portrait.mp4",
+      "poster": "../../assets/images/v02.jpg",
+      "aspect": "9:16"
     }
   ]
 }

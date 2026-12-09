@@ -1,0 +1,27 @@
+---
+import T from './T.astro';
+import LangToggle from './LangToggle.astro';
+import { nav, navHref, getProfile } from '../lib/site';
+const { current } = Astro.props as { current: string };
+const { name } = await getProfile();
+---
+<header class="header">
+  <a class="logo" href="/">{name}</a>
+  <nav class="nav" aria-label="Main">
+    {nav.map((n) => <a href={navHref(n.key, current)} data-key={n.key} aria-current={current === n.key ? 'page' : undefined}><T ja={n.ja} en={n.en} /></a>)}
+    <LangToggle />
+  </nav>
+</header>
+<script>
+  // On HOME, highlight ABOUT while the About section is in view, otherwise HOME.
+  const about = document.getElementById('about');
+  if (about) {
+    const home = document.querySelector('.nav [data-key="home"]');
+    const link = document.querySelector('.nav [data-key="about"]');
+    const set = (on: boolean) => {
+      on ? link?.setAttribute('aria-current', 'page') : link?.removeAttribute('aria-current');
+      on ? home?.removeAttribute('aria-current') : home?.setAttribute('aria-current', 'page');
+    };
+    new IntersectionObserver(([e]) => set(e.isIntersecting), { rootMargin: '-40% 0px -40% 0px' }).observe(about);
+  }
+</script>

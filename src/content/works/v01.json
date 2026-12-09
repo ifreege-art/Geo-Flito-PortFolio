@@ -1,14 +1,15 @@
 {
+  "id": "v01",
   "category": "ILLUSTRATION",
   "subcategory": "VIDEO",
   "order": 1,
-  "media": [
+  "draft": false,
+  "images": [],
+  "videos": [
     {
-      "type": "video",
-      "poster": "/placeholders/v01.svg",
-      "width": 1920,
-      "height": 1080,
-      "embed": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      "embed": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "poster": "../../assets/images/v01.jpg",
+      "aspect": "16:9"
     }
   ]
 }

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { getTiles } from '../lib/works';
+const tiles = await getTiles('WORKS');
+---
+<Base current="works" title="WORKS">
+  <main id="main" class="gallery">
+    <h1 class="sr-only">Works</h1>
+    <div class="col">
+      {tiles.map((t, i) => <Tile tile={t} index={i} sizes="(min-width: 900px) 900px, 100vw" eager={i < 2} />)}
+    </div>
+  </main>
+</Base>

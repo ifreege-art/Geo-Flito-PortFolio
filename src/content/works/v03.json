@@ -1,14 +1,15 @@
 {
+  "id": "v03",
   "category": "ILLUSTRATION",
   "subcategory": "VIDEO",
   "order": 3,
-  "media": [
+  "draft": false,
+  "images": [],
+  "videos": [
     {
-      "type": "video",
-      "poster": "/placeholders/v03.svg",
-      "width": 1920,
-      "height": 1080,
-      "src": "/placeholders/video/sample-landscape.mp4"
+      "file": "/uploads/videos/sample-landscape.mp4",
+      "poster": "../../assets/images/v03.jpg",
+      "aspect": "16:9"
     }
   ]
 }

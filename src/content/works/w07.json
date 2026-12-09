@@ -1,19 +1,12 @@
 {
+  "id": "w07",
   "category": "WORKS",
   "subcategory": "IMAGE",
   "order": 7,
-  "media": [
-    {
-      "src": "/placeholders/w07a.svg",
-      "width": 1200,
-      "height": 1500,
-      "type": "image"
-    },
-    {
-      "src": "/placeholders/w07b.svg",
-      "width": 1200,
-      "height": 1500,
-      "type": "image"
-    }
-  ]
+  "draft": false,
+  "images": [
+    "../../assets/images/w07a.jpg",
+    "../../assets/images/w07b.jpg"
+  ],
+  "videos": []
 }

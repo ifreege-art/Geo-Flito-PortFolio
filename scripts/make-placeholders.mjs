@@ -1,8 +1,9 @@
-// Generates placeholder artwork (SVG) with varied aspect ratios.
+// Generates placeholder artwork (JPG, rendered from SVG) with varied aspect ratios.
 // Replace these with real artwork later: drop files into public/ and point the JSON in src/content/works/ at them.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
+import sharp from 'sharp';
 
-const OUT = new URL('../public/placeholders/', import.meta.url);
+const OUT = new URL('../src/assets/images/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
 
 const PALETTES = [
@@ -97,7 +98,7 @@ const items = [
 ];
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-items.forEach(([name, W, H], idx) => {
+for (const [idx, [name, W, H]] of items.entries()) {
   const r = rng(1000 + idx * 97);
   const p = PALETTES[(idx * 3 + 1) % PALETTES.length];
   const style = STYLES[idx % STYLES.length];
@@ -108,6 +109,6 @@ items.forEach(([name, W, H], idx) => {
     : '';
   const fs = Math.min(W, H) * 0.022;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${compose(style, r, W, H, p)}<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${idx}"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer></filter><rect width="${W}" height="${H}" filter="url(#g)"/>${play}<text x="${f(fs * 1.6)}" y="${f(H - fs * 1.6)}" font-family="Helvetica, Arial, sans-serif" font-size="${f(fs)}" letter-spacing="${f(fs * 0.18)}" fill="#262626" opacity=".5">${label}</text></svg>\n`;
-  writeFileSync(new URL(`${name}.svg`, OUT), svg);
-});
+  await sharp(Buffer.from(svg)).jpeg({ quality: 84 }).toFile(new URL(`${name}.jpg`, OUT).pathname);
+}
 console.log(`wrote ${items.length} placeholders`);

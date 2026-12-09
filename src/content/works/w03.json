@@ -1,13 +1,11 @@
 {
+  "id": "w03",
   "category": "WORKS",
   "subcategory": "IMAGE",
   "order": 3,
-  "media": [
-    {
-      "src": "/placeholders/w03.svg",
-      "width": 1400,
-      "height": 1400,
-      "type": "image"
-    }
-  ]
+  "draft": false,
+  "images": [
+    "../../assets/images/w03.jpg"
+  ],
+  "videos": []
 }

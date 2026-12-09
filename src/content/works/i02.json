@@ -1,13 +1,11 @@
 {
+  "id": "i02",
   "category": "ILLUSTRATION",
   "subcategory": "IMAGE",
   "order": 2,
-  "media": [
-    {
-      "src": "/placeholders/i02.svg",
-      "width": 1600,
-      "height": 1200,
-      "type": "image"
-    }
-  ]
+  "draft": false,
+  "images": [
+    "../../assets/images/i02.jpg"
+  ],
+  "videos": []
 }

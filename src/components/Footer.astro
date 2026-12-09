@@ -1,0 +1,9 @@
+---
+import T from './T.astro';
+import { getProfile } from '../lib/site';
+const { name, email } = await getProfile();
+---
+<footer class="footer">
+  <p><T ja="お問い合わせ" en="Contact" />　<a href={`mailto:${email}`}>{email}</a></p>
+  <p>© {new Date().getFullYear()} {name}</p>
+</footer>

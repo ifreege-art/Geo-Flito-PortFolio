@@ -1,14 +1,11 @@
 {
+  "id": "w04",
   "category": "WORKS",
   "subcategory": "IMAGE",
   "order": 4,
-  "featured": true,
-  "media": [
-    {
-      "src": "/placeholders/w04.svg",
-      "width": 1200,
-      "height": 1800,
-      "type": "image"
-    }
-  ]
+  "draft": false,
+  "images": [
+    "../../assets/images/w04.jpg"
+  ],
+  "videos": []
 }

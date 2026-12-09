@@ -1,3 +1,4 @@
 {
-  "hero": { "src": "/placeholders/hero.svg", "width": 2400, "height": 1350, "alt": "" }
+  "hero": "../../assets/images/hero.jpg",
+  "alt": ""
 }

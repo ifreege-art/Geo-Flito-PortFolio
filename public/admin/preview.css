@@ -1,0 +1,16 @@
+body { margin: 0; background: #F7F6F2; color: #262626; font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', sans-serif; font-size: 14px; letter-spacing: .04em; }
+.pv { padding: 24px; }
+.pv h3 { margin: 0 0 12px; font-size: 11px; font-weight: 400; letter-spacing: .2em; color: #77736E; }
+.pv section { margin-bottom: 40px; }
+.pv .tag { display: inline-block; margin-bottom: 20px; padding: 0 10px; border: 1px solid #D4CEC4; font-size: 11px; color: #77736E; }
+.pv .tag.draft { background: #EAE5DC; color: #262626; }
+.pv .works-col img { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; }
+.pv .cell { width: 220px; aspect-ratio: 1 / 1.1; display: grid; place-items: center; background: transparent; }
+.pv .cell img { max-width: 100%; max-height: 100%; }
+.pv .blank { width: 100%; max-width: 360px; background: #EAE5DC; display: grid; place-items: center; color: #77736E; font-size: 11px; min-height: 120px; }
+.pv .strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+.pv .slide { flex: 0 0 auto; position: relative; background: #EAE5DC; }
+.pv .slide img { display: block; height: 220px; width: auto; }
+.pv .slide .n { position: absolute; left: 6px; top: 4px; font-size: 11px; background: #262626; color: #F7F6F2; padding: 0 6px; }
+.pv .slide .v { height: 220px; min-width: 220px; display: grid; place-items: center; color: #77736E; font-size: 11px; padding: 0 12px; text-align: center; }
+.pv .note { font-size: 12px; color: #77736E; margin-top: 8px; }

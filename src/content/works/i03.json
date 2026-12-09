@@ -1,14 +1,11 @@
 {
+  "id": "i03",
   "category": "ILLUSTRATION",
   "subcategory": "IMAGE",
   "order": 3,
-  "featured": true,
-  "media": [
-    {
-      "src": "/placeholders/i03.svg",
-      "width": 1400,
-      "height": 1400,
-      "type": "image"
-    }
-  ]
+  "draft": false,
+  "images": [
+    "../../assets/images/i03.jpg"
+  ],
+  "videos": []
 }

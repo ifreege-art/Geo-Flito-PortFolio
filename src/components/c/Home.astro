@@ -1,0 +1,35 @@
+---
+import T from '../T.astro';
+import Tile from '../Tile.astro';
+import { site } from '../../lib/site';
+import { getFeatured } from '../../lib/works';
+const featured = [...(await getFeatured('ILLUSTRATION')), ...(await getFeatured('WORKS'))];
+const hero = featured.find((t) => t.id === 'i06') ?? featured[0];
+---
+<main>
+  <h1 class="sr-only">{site.name}</h1>
+  <section class="c-hero">
+    <Tile tile={hero} index={0} eager />
+    <div class="c-links">
+      <a href="/preview/c/works"><T ja="お仕事" en="Works" /></a>
+      <a href="/preview/c/illustration"><T ja="イラスト" en="Illustration" /></a>
+    </div>
+  </section>
+  <section class="c-about" id="about" aria-label="About">
+    <div class="c-about-inner">
+      <div class="portrait"><img src="/placeholders/about.svg" width="1200" height="1500" alt="" loading="lazy" /></div>
+      <div>
+        <h1>{site.name}</h1>
+        <p class="bio"><T ja={site.about.ja} en={site.about.en} /></p>
+        <dl>
+          <dt>SNS</dt>
+          <dd>{site.sns.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.label}</a>)}</dd>
+          <dt><T ja="連絡先" en="CONTACT" /></dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt><T ja="使用ソフト" en="TOOLS" /></dt>
+          <dd>{site.tools.join(' / ')}</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,29 @@
+---
+import '../../styles/c.css';
+import T from '../T.astro';
+import LangToggle from '../LangToggle.astro';
+import { nav, site } from '../../lib/site';
+const { current } = Astro.props as { current: string };
+const href = (n: (typeof nav)[number]) =>
+  n.key === 'about' ? (current === 'home' ? '#about' : '/preview/c#about') : `/preview/c${n.path}`;
+---
+<header class="a-header c-header">
+  <a class="a-logo" href="/preview/c">{site.name}</a>
+  <nav class="a-nav" aria-label="Main">
+    {nav.map((n) => <a href={href(n)} data-key={n.key} aria-current={current === n.key ? 'page' : undefined}><T ja={n.ja} en={n.en} /></a>)}
+    <LangToggle />
+  </nav>
+</header>
+<script>
+  // On HOME, highlight ABOUT while the About section is in view, otherwise HOME.
+  const about = document.getElementById('about');
+  if (about) {
+    const home = document.querySelector('.c-header [data-key="home"]');
+    const link = document.querySelector('.c-header [data-key="about"]');
+    const set = (a: boolean) => {
+      a ? link?.setAttribute('aria-current', 'page') : link?.removeAttribute('aria-current');
+      a ? home?.removeAttribute('aria-current') : home?.setAttribute('aria-current', 'page');
+    };
+    new IntersectionObserver(([e]) => set(e.isIntersecting), { rootMargin: '-40% 0px -40% 0px' }).observe(about);
+  }
+</script>

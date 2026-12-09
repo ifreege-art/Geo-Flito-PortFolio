@@ -2,12 +2,13 @@
 import '../styles/global.css';
 import HeaderA from '../components/a/Header.astro';
 import FooterA from '../components/a/Footer.astro';
+import HeaderC from '../components/c/Header.astro';
 import NavB from '../components/b/Nav.astro';
 import Lightbox from '../components/Lightbox.astro';
 import PreviewSwitch from '../components/PreviewSwitch.astro';
 import { site } from '../lib/site';
 
-interface Props { design: 'a' | 'b'; current: string; subpath: string }
+interface Props { design: 'a' | 'b' | 'c'; current: string; subpath: string }
 const { design, current, subpath } = Astro.props;
 const title = current === 'home' ? site.name : `${current.toUpperCase()} — ${site.name}`;
 ---
@@ -26,10 +27,10 @@ const title = current === 'home' ? site.name : `${current.toUpperCase()} — ${s
       try { var l = localStorage.getItem('lang'); if (l === 'en' || l === 'ja') { document.documentElement.dataset.lang = l; document.documentElement.lang = l; } } catch (e) {}
     </script>
   </head>
-  <body class={`design-${design}`}>
-    {design === 'a' ? (
+  <body class={design === 'c' ? 'design-a design-c' : `design-${design}`}>
+    {design !== 'b' ? (
       <>
-        <HeaderA current={current} />
+        {design === 'c' ? <HeaderC current={current} /> : <HeaderA current={current} />}
         <slot />
         <FooterA />
       </>

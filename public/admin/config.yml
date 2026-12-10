@@ -3,7 +3,7 @@ backend:
   name: github
   repo: ifreege-art/Geo-Flit-PortFolio
   branch: main
-  site_domain: https://geo-flito.netlify.app/
+  site_domain: geo-flito.netlify.app
   # Auth uses Netlify's GitHub OAuth provider (no secret is stored in this repository or in the browser).
   # If you use a custom domain, also add:  site_domain: <your-site>.netlify.app
 

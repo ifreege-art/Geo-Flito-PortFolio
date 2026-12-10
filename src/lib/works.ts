@@ -41,10 +41,31 @@ export function toEmbedUrl(url: string): string {
 }
 
 /** Large (lightbox) version of an image: WebP, max 2200px wide. SVG is passed through. */
-async function large(meta: ImageMetadata) {
+export async function large(meta: ImageMetadata) {
   if (meta.format === 'svg') return { src: meta.src, width: meta.width, height: meta.height };
   const r = await getImage({ src: meta, width: Math.min(meta.width, 2200), format: 'webp' });
   return { src: r.src, width: Number(r.attributes.width ?? meta.width), height: Number(r.attributes.height ?? meta.height) };
+}
+
+
+type VideoData = { embed?: string; file?: string; poster?: ImageMetadata; aspect: string };
+
+/** Lightbox slides: images first (in order), then videos. */
+export async function buildSlides(images: ImageMetadata[], videos: VideoData[]): Promise<Slide[]> {
+  const slides: Slide[] = [];
+  for (const img of images) slides.push({ type: 'image', ...(await large(img)) });
+  for (const v of videos) {
+    const [aw, ah] = v.poster ? [v.poster.width, v.poster.height] : ASPECT[v.aspect];
+    slides.push({
+      type: 'video',
+      src: v.file,
+      embed: v.embed ? toEmbedUrl(v.embed) : undefined,
+      poster: v.poster ? (await large(v.poster)).src : undefined,
+      width: aw,
+      height: ah,
+    });
+  }
+  return slides;
 }
 
 /** Tiles of a gallery sorted by `order`; `draft` entries are skipped, `group` entries are merged into one carousel. */
@@ -57,19 +78,7 @@ export async function getTiles(category: 'WORKS' | 'ILLUSTRATION', sub?: 'IMAGE'
   const byGroup = new Map<string, Tile>();
   for (const e of entries) {
     const d = e.data;
-    const slides: Slide[] = [];
-    for (const img of d.images) slides.push({ type: 'image', ...(await large(img)) });
-    for (const v of d.videos) {
-      const [aw, ah] = v.poster ? [v.poster.width, v.poster.height] : ASPECT[v.aspect];
-      slides.push({
-        type: 'video',
-        src: v.file,
-        embed: v.embed ? toEmbedUrl(v.embed) : undefined,
-        poster: v.poster ? (await large(v.poster)).src : undefined,
-        width: aw,
-        height: ah,
-      });
-    }
+    const slides = await buildSlides(d.images, d.videos);
     if (!slides.length) continue;
 
     const g = d.group;

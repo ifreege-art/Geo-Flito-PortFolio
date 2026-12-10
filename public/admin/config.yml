@@ -22,8 +22,60 @@ display_url: /
 logo_url: /favicon.svg
 
 collections:
+  - name: works_projects
+    label: WORKS（プロジェクト）
+    editor: { preview: true }
+    files:
+      - name: projects
+        label: WORKS のプロジェクト一覧
+        file: src/content/projects/projects.json
+        format: json
+        fields:
+          - name: initial
+            label: 最初に表示するプロジェクト
+            widget: relation
+            collection: works_projects
+            file: projects
+            search_fields: ['projects.*.name']
+            value_field: 'projects.*.id'
+            display_fields: ['projects.*.name']
+            required: false
+            hint: 未設定のときは、下の一覧で先頭（公開中）のプロジェクトが最初に表示されます
+          - name: projects
+            label: プロジェクト一覧（ドラッグで並び替え）
+            label_singular: プロジェクト
+            widget: list
+            collapsed: true
+            summary: '{{fields.name}}'
+            add_to_top: false
+            fields:
+              - { name: id, label: 内部管理用ID, widget: string, hint: 半角英数字とハイフン（例 project-d）。作成後は変更しないでください。「最初に表示する」の指定にも使われます }
+              - { name: name, label: プロジェクト名（メニューに表示されます）, widget: string }
+              - { name: name_en, label: プロジェクト名（English・省略可）, widget: string, required: false }
+              - { name: draft, label: 非公開（下書きのまま残す）, widget: boolean, default: false, hint: オンにするとサイトのメニューに表示されません }
+              - { name: thumbnail, label: メニュー用サムネイル, widget: image, required: false, hint: 未設定のときは「画像」の先頭がサムネイルになります }
+              - name: images
+                label: 画像（複数選択できます）
+                widget: multiimage
+                required: false
+                public_prefix: ../../assets/images/
+                hint: 「ファイルを選択」で複数まとめてアップロードできます。ドラッグで並び替え。この順番でサイトに縦1列で表示されます
+              - name: videos
+                label: 動画（画像のあとに表示されます）
+                label_singular: 動画
+                widget: list
+                required: false
+                default: []
+                summary: '{{fields.embed}}{{fields.file}}'
+                hint: YouTube / Vimeo のURL、またはアップロードした動画ファイルのどちらかを入力します
+                fields:
+                  - { name: embed, label: YouTube / Vimeo のURL, widget: string, required: false }
+                  - { name: file, label: 動画ファイル（mp4 / webm）, widget: file, required: false, media_folder: /public/uploads/videos, public_folder: /uploads/videos }
+                  - { name: poster, label: 動画のサムネイル画像, widget: image, required: false }
+                  - { name: aspect, label: 縦横比（サムネイル画像がないとき用）, widget: select, options: ['16:9', '9:16', '4:3', '3:4', '1:1'], default: '16:9' }
+
   - name: works
-    label: 作品（WORKS / ILLUSTRATION）
+    label: ILLUSTRATION（IMAGE / VIDEO）
     label_singular: 作品
     folder: src/content/works
     extension: json
@@ -33,23 +85,17 @@ collections:
     slug: '{{id}}'
     sortable_fields: [order, id, category]
     view_filters:
-      - { label: WORKS, field: category, pattern: WORKS }
-      - { label: ILLUSTRATION, field: category, pattern: ILLUSTRATION }
       - { label: 非公開, field: draft, pattern: true }
     summary: '{{category}} / {{subcategory}} ・ 順 {{order}} ・ {{id}}'
     fields:
       - { name: id, label: 内部管理用ID, widget: string, hint: 半角英数字とハイフン（例 w11, character-2026）。作成後は変更しないでください }
-      - name: category
-        label: カテゴリ
-        widget: select
-        options: [WORKS, ILLUSTRATION]
-        default: WORKS
+      - { name: category, label: カテゴリ, widget: hidden, default: ILLUSTRATION }
       - name: subcategory
-        label: サブカテゴリ（ILLUSTRATION のみ使用）
+        label: 分類（IMAGE / VIDEO）
         widget: select
         options: [IMAGE, VIDEO]
         default: IMAGE
-        hint: WORKS は IMAGE のままにしてください。ILLUSTRATION で動画を載せる作品は VIDEO を選びます
+        hint: 動画を載せる作品は VIDEO を選びます
       - { name: order, label: 表示順, widget: number, value_type: int, min: 1, default: 100, hint: 小さい数字ほど先頭に表示されます。迷ったら大きい数字にして、あとで並べ替えてください }
       - { name: group, label: 作品グループ, widget: string, required: false, hint: 同じグループ名の作品は、サイト上で1つのカルーセルにまとまります }
       - { name: draft, label: 非公開（下書きのまま残す）, widget: boolean, default: false, hint: オンにするとサイトには表示されません }

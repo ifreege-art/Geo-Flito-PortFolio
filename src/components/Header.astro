@@ -2,16 +2,73 @@
 import T from './T.astro';
 import LangToggle from './LangToggle.astro';
 import { nav, navHref, getProfile } from '../lib/site';
+import { getProjects } from '../lib/projects';
 const { current } = Astro.props as { current: string };
 const { name } = await getProfile();
+const { projects, initial } = await getProjects();
+// Click-to-open submenus (not hover-only): WORKS -> projects, ILLUSTRATION -> IMAGE / VIDEO
+const menus: Record<string, { id: string; ja: string; en: string }[]> = {
+  works: projects.map((p) => ({ id: p.id, ja: p.name, en: p.nameEn })),
+  illustration: [{ id: 'image', ja: 'IMAGE', en: 'IMAGE' }, { id: 'video', ja: 'VIDEO', en: 'VIDEO' }],
+};
+const firstId: Record<string, string> = { works: initial, illustration: 'image' };
 ---
 <header class="header">
   <a class="logo" href="/">{name}</a>
   <nav class="nav" aria-label="Main">
-    {nav.map((n) => <a href={navHref(n.key, current)} data-key={n.key} aria-current={current === n.key ? 'page' : undefined}><T ja={n.ja} en={n.en} /></a>)}
+    {nav.map((n) => menus[n.key]?.length > 1 ? (
+      <div class="nav-item" data-menu={n.key} data-first={firstId[n.key]}>
+        <button type="button" class="nav-trigger" data-key={n.key} aria-haspopup="true" aria-expanded="false" aria-controls={`menu-${n.key}`} aria-current={current === n.key ? 'page' : undefined}><T ja={n.ja} en={n.en} /></button>
+        <ul class="nav-menu" id={`menu-${n.key}`} hidden>
+          {menus[n.key].map((m) => <li><a href={`/${n.key}#${m.id}`} data-id={m.id}><T ja={m.ja} en={m.en} /></a></li>)}
+        </ul>
+      </div>
+    ) : (
+      <a href={n.key === 'works' && menus.works.length === 1 ? `/works` : navHref(n.key, current)} data-key={n.key} aria-current={current === n.key ? 'page' : undefined}><T ja={n.ja} en={n.en} /></a>
+    ))}
     <LangToggle />
   </nav>
 </header>
+<script>
+  // Submenus: open on click / tap / Enter; close on outside click, Esc, or choosing an item.
+  const items = [...document.querySelectorAll<HTMLElement>('.nav-item')];
+  const setOpen = (it: HTMLElement, on: boolean) => {
+    const btn = it.querySelector<HTMLButtonElement>('.nav-trigger')!;
+    const menu = it.querySelector<HTMLElement>('.nav-menu')!;
+    btn.setAttribute('aria-expanded', String(on));
+    if (on) { menu.hidden = false; requestAnimationFrame(() => it.classList.add('is-open')); }
+    else { it.classList.remove('is-open'); setTimeout(() => { if (!it.classList.contains('is-open')) menu.hidden = true; }, 180); }
+  };
+  const mark = () => {
+    items.forEach((it) => {
+      const key = it.dataset.menu!;
+      const onPage = location.pathname.replace(/\/$/, '') === `/${key}`;
+      const id = onPage ? (location.hash.slice(1) || it.dataset.first) : null;
+      it.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => (id && a.dataset.id === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    });
+  };
+  items.forEach((it) => {
+    const btn = it.querySelector<HTMLButtonElement>('.nav-trigger')!;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const on = btn.getAttribute('aria-expanded') !== 'true';
+      items.forEach((o) => o !== it && setOpen(o, false));
+      setOpen(it, on);
+    });
+    it.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(it, false); btn.focus(); } });
+    it.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => a.addEventListener('click', (e) => {
+      setOpen(it, false);
+      // Already on that page: switch in place (the page listens to hashchange) instead of reloading.
+      if (location.pathname.replace(/\/$/, '') === a.pathname.replace(/\/$/, '')) {
+        e.preventDefault();
+        if (location.hash !== a.hash) location.hash = a.hash; else window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+    }));
+  });
+  document.addEventListener('click', () => items.forEach((it) => setOpen(it, false)));
+  window.addEventListener('hashchange', mark);
+  mark();
+</script>
 <script>
   // On HOME, highlight ABOUT while the About section is in view, otherwise HOME.
   const about = document.getElementById('about');

@@ -5,37 +5,17 @@ import T from '../components/T.astro';
 import { getProjects } from '../lib/projects';
 const { projects, initial } = await getProjects();
 const sizes = '(min-width: 1100px) 1080px, 100vw';
-const many = projects.length > 1;
 const initialProject = projects.find((p) => p.id === initial);
 ---
 <Base current="works" title="WORKS">
   <main id="main" class="gallery" data-projects data-initial={initial}>
     <h1 class="sr-only">Works</h1>
     {projects.length > 0 && (
-      <div class="proj-bar">
-        {many ? (
-          <div class="select" data-select>
-            <button type="button" class="select-btn" id="proj-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="proj-list">
-              <span class="select-label" data-label><T ja={initialProject!.name} en={initialProject!.nameEn} /></span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
-            </button>
-            <ul class="select-list" id="proj-list" role="listbox" aria-labelledby="proj-btn" tabindex="-1" hidden>
-              {projects.map((p) => (
-                <li role="option" id={`opt-${p.id}`} data-id={p.id} aria-selected={p.id === initial}>
-                  <span class="opt-cover">{p.cover && <img src={p.cover.src} width={p.cover.width} height={p.cover.height} alt="" loading="lazy" decoding="async" />}</span>
-                  <span class="opt-name" data-name><T ja={p.name} en={p.nameEn} /></span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p class="select-label static"><T ja={projects[0].name} en={projects[0].nameEn} /></p>
-        )}
-      </div>
+      <div class="proj-bar"><p class="select-label static" data-label aria-live="polite"><T ja={initialProject!.name} en={initialProject!.nameEn} /></p></div>
     )}
     <div class="panels">
       {projects.map((p) => (
-        <section class="panel" data-panel={p.id} data-slides={JSON.stringify(p.slides)} hidden={p.id !== initial} aria-label={p.name}>
+        <section class="panel" data-panel={p.id} data-name-ja={p.name} data-name-en={p.nameEn} data-slides={JSON.stringify(p.slides)} hidden={p.id !== initial} aria-label={p.name}>
           <div class="col">
             {p.items.map((it, i) => <Tile {...it} label={i + 1} index={i} sizes={sizes} eager={p.id === initial && i < 2} />)}
           </div>

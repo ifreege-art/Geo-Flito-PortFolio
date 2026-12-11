@@ -231,3 +231,18 @@ html.leaving main, html.leaving .footer { opacity: 0; transition: opacity .2s ea
   html.js .reveal { opacity: 1; transform: none; }
   @view-transition { navigation: none; }
 }
+
+/* Header submenus (click to open) */
+.nav-item { position: relative; }
+.nav-trigger { font: inherit; letter-spacing: inherit; color: var(--gray); padding: .3rem 0; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; }
+.nav-trigger:hover, .nav-trigger[aria-expanded='true'] { color: var(--charcoal); }
+.nav-trigger[aria-current='page'] { color: var(--charcoal); border-bottom-color: var(--charcoal); }
+.nav-menu { position: absolute; top: calc(100% + .7rem); left: 50%; z-index: 60; min-width: 12rem; max-width: calc(100vw - 2rem); max-height: 60svh; overflow-y: auto; margin: 0; padding: .4rem 0; list-style: none; background: rgba(255,255,255,.96); box-shadow: 0 6px 24px rgba(38,38,38,.12); opacity: 0; transform: translate(-50%, -6px); transition: opacity .22s ease, transform .22s ease; }
+.nav-item.is-open .nav-menu { opacity: 1; transform: translate(-50%, 0); }
+.nav-menu a { display: block; padding: .8rem 1.4rem; border: 0; white-space: nowrap; letter-spacing: .1em; color: var(--gray); }
+.nav-menu a:hover, .nav-menu a[aria-current='true'] { background: var(--beige); color: var(--charcoal); }
+@media (prefers-reduced-motion: reduce) { .nav-menu { transition: none; } }
+@media (max-width: 720px) {
+  .nav-menu { left: 0; transform: translate(0, -6px); }
+  .nav-item.is-open .nav-menu { transform: translate(0, 0); }
+}

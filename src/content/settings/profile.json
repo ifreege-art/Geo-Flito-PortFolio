@@ -1,32 +1,33 @@
 {
-  "name": "Geo Flit",
-  "email": "hello@example.com",
+  "name": "Geo Flito",
+  "email": "info@geo-flito.freezege.art",
   "description": {
-    "ja": "イラストレーターのポートフォリオサイト",
-    "en": "Portfolio of an illustrator"
+    "ja": "フリーイラストレーターのFRIZ G(Geo Flito)のポートフォリオサイトです。",
+    "en": "Geo Flito(FRIZ G)　Portfolio of Visual Artist"
   },
   "bio": {
-    "ja": "イラストレーター。キャラクターデザインやLive2D制作を中心に、書籍・ゲーム・広告などの制作に携わっています。",
-    "en": "Illustrator based in Japan. Working on character design and Live2D for books, games and advertising."
+    "ja": "フリーランスイラストレーター。キャラクターデザインやLive2Dモデル制作を中心に活動しています。\nケモノ・獣人などの亜人キャラクターや、筋肉質な男性キャラクターを得意とし、キャラクターの個性や背景にある世界観を大切にした表現を追求しています。\n\nまた、千葉デザイナー学院にて非常勤講師を務めています。",
+    "en": "I am a freelance illustrator based in Japan, specializing in character design and Live2D production.\nMy work primarily focuses on anthropomorphic characters, including kemono and beastfolk, as well as muscular male characters.\n\nI am particularly interested in worldbuilding and visual storytelling, with an emphasis on the environments, cultures, and histories that shape the worlds my characters inhabit."
   },
   "portrait": "../../assets/images/about.jpg",
   "sns": [
     {
-      "label": "X",
-      "href": "#"
+      "label": "X(旧Twitter)",
+      "href": "https://x.com/Geo_Flito"
+    },
+    {
+      "label": "X(旧Twitter)　JP",
+      "href": "https://x.com/FG_artworks"
     },
     {
       "label": "Instagram",
       "href": "#"
-    },
-    {
-      "label": "pixiv",
-      "href": "#"
     }
   ],
   "tools": [
-    "CLIP STUDIO PAINT",
     "Photoshop",
-    "Live2D Cubism"
+    "CLIP STUDIO PAINT",
+    "Live2D Cubism",
+    "Maya"
   ]
 }

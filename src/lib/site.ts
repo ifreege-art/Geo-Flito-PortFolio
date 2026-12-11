@@ -1,10 +1,10 @@
 import { getEntry } from 'astro:content';
 
 export const nav = [
-  { key: 'home', en: 'HOME', ja: 'ホーム' },
-  { key: 'works', en: 'WORKS', ja: 'お仕事' },
-  { key: 'illustration', en: 'ILLUSTRATION', ja: 'イラスト' },
-  { key: 'about', en: 'ABOUT', ja: 'プロフィール' },
+  { key: 'home', en: 'HOME', ja: 'HOME' },
+  { key: 'works', en: 'WORKS', ja: 'WORKS' },
+  { key: 'illustration', en: 'ILLUSTRATION', ja: 'ILLUSTRATION' },
+  { key: 'about', en: 'ABOUT', ja: 'ABOUT' },
 ] as const;
 
 export const navHref = (key: string, current: string) =>

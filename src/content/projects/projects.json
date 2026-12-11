@@ -1,0 +1,51 @@
+{
+  "initial": "project-a",
+  "projects": [
+    {
+      "id": "project-a",
+      "name": "PROJECT A",
+      "draft": false,
+      "thumbnail": "../../assets/images/w01.jpg",
+      "images": [
+        "../../assets/images/w01.jpg",
+        "../../assets/images/w02a.jpg",
+        "../../assets/images/w02b.jpg",
+        "../../assets/images/w02c.jpg",
+        "../../assets/images/w03.jpg"
+      ],
+      "videos": []
+    },
+    {
+      "id": "project-b",
+      "name": "PROJECT B",
+      "draft": false,
+      "thumbnail": "../../assets/images/w04.jpg",
+      "images": [
+        "../../assets/images/w04.jpg",
+        "../../assets/images/w05.jpg",
+        "../../assets/images/w06.jpg"
+      ],
+      "videos": [
+        {
+          "embed": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "poster": "../../assets/images/w06-v.jpg",
+          "aspect": "16:9"
+        }
+      ]
+    },
+    {
+      "id": "project-c",
+      "name": "PROJECT C",
+      "draft": false,
+      "thumbnail": "../../assets/images/w07a.jpg",
+      "images": [
+        "../../assets/images/w07a.jpg",
+        "../../assets/images/w07b.jpg",
+        "../../assets/images/w08.jpg",
+        "../../assets/images/w09.jpg",
+        "../../assets/images/w10.jpg"
+      ],
+      "videos": []
+    }
+  ]
+}

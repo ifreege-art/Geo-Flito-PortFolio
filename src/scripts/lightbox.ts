@@ -3,6 +3,9 @@ type M = { type: 'image' | 'video'; src?: string; embed?: string; poster?: strin
 const root = document.querySelector<HTMLElement>('[data-lightbox]');
 if (root) init(root);
 
+const FADE = 280; // ms – keep in sync with .lb transitions in site.css
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function init(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   const btnClose = root.querySelector<HTMLButtonElement>('[data-close]')!;
@@ -17,6 +20,7 @@ function init(root: HTMLElement) {
   let opener: HTMLElement | null = null;
   let scrollY = 0;
   let open = false;
+  let closing: number | undefined;
 
   /* ---- sizing: keep the aspect ratio, never crop ---- */
   function fit(el: HTMLElement, m: M) {
@@ -49,14 +53,27 @@ function init(root: HTMLElement) {
     return img;
   }
 
-  function render() {
+  /** dir: +1 next, -1 previous, 0 first display */
+  function render(dir = 0) {
+    stage.querySelectorAll('.is-out').forEach((n) => n.remove());
     const m = items[idx];
     const el = build(m);
     el.classList.add('lb-item');
     fit(el, m);
-    cur?.remove(); // removing also stops any playing video
+    const old = cur;
+    if (old) {
+      // media that can play is removed at once (stops sound); images cross-fade
+      if (reduce() || old.tagName !== 'IMG') old.remove();
+      else {
+        old.classList.remove('is-in');
+        old.classList.add('is-out');
+        old.style.setProperty('--dx', `${-dir * 24}px`);
+        setTimeout(() => old.remove(), FADE);
+      }
+    }
+    if (dir && !reduce()) el.style.setProperty('--dx', `${dir * 24}px`);
     stage.append(el);
-    requestAnimationFrame(() => el.classList.add('is-in'));
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.removeProperty('--dx'); el.classList.add('is-in'); }));
     cur = el;
 
     const multi = items.length > 1;
@@ -71,7 +88,7 @@ function init(root: HTMLElement) {
   function go(d: number) {
     if (items.length < 2) return;
     idx = (idx + d + items.length) % items.length;
-    render();
+    render(d);
   }
 
   /* ---- scroll lock: freeze the page, restore the position on close ---- */
@@ -88,22 +105,31 @@ function init(root: HTMLElement) {
   }
 
   function show(list: M[], start: number, from: HTMLElement) {
-    items = list; idx = start; opener = from; open = true;
+    if (closing !== undefined) { // re-opened while fading out: finish the old close first
+      clearTimeout(closing); closing = undefined;
+      root.hidden = true; cur?.remove(); cur = null; unlock();
+    }
+    items = list; idx = Math.min(Math.max(start, 0), list.length - 1); opener = from; open = true;
     lock();
     root.hidden = false;
     render();
-    requestAnimationFrame(() => root.classList.add('is-open'));
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-open')));
     btnClose.focus({ preventScroll: true });
   }
 
   function close() {
     if (!open) return;
     open = false;
-    root.classList.remove('is-open');
-    root.hidden = true;
-    cur?.remove(); cur = null;
-    unlock();
-    opener?.focus({ preventScroll: true });
+    root.classList.remove('is-open'); // fade out
+    const done = () => {
+      closing = undefined;
+      root.hidden = true;
+      stage.replaceChildren(); cur = null;
+      unlock();
+      opener?.focus({ preventScroll: true });
+    };
+    if (reduce()) done();
+    else closing = window.setTimeout(done, FADE);
   }
 
   /* ---- events ---- */
@@ -111,7 +137,10 @@ function init(root: HTMLElement) {
     const t = (e.target as Element).closest<HTMLElement>('[data-lb]');
     if (!t) return;
     e.preventDefault();
-    try { show(JSON.parse(t.dataset.media ?? '[]'), 0, t); } catch { /* ignore */ }
+    // carousel data: on the tile itself (ILLUSTRATION) or on its project panel (WORKS)
+    const holder = t.dataset.media ? t : t.closest<HTMLElement>('[data-slides]');
+    const json = holder?.dataset.media ?? holder?.dataset.slides ?? '[]';
+    try { show(JSON.parse(json), Number(t.dataset.index ?? 0), t); } catch { /* ignore */ }
   });
   btnClose.addEventListener('click', close);
   btnPrev.addEventListener('click', () => go(-1));

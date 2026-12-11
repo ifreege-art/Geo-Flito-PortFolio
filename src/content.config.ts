@@ -39,6 +39,36 @@ const works = defineCollection({
     }),
 });
 
+const video = z.object({
+  embed: z.string().optional(),
+  file: z.string().optional(),
+  aspect: z.enum(['16:9', '9:16', '4:3', '3:4', '1:1']).default('16:9'),
+});
+
+// WORKS: one file holding an ordered list of projects (drag to reorder in the CMS).
+// A project owns its images / videos; there are no per-project pages – the WORKS page switches the gallery.
+const projects = defineCollection({
+  loader: glob({ pattern: 'projects.json', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      // id of the project shown first. Falls back to the first published project.
+      initial: z.string().optional(),
+      projects: z
+        .array(
+          z.object({
+            id: z.string(),
+            name: z.string(),
+            name_en: z.string().optional(),
+            draft: z.boolean().default(false),
+            thumbnail: image().optional(),
+            images: z.array(image()).default([]),
+            videos: z.array(video.extend({ poster: image().optional() })).default([]),
+          }),
+        )
+        .default([]),
+    }),
+});
+
 const home = defineCollection({
   loader: glob({ pattern: 'home.json', base: './src/content/settings' }),
   schema: ({ image }) => z.object({ hero: image(), alt: z.string().optional() }),
@@ -58,4 +88,4 @@ const profile = defineCollection({
     }),
 });
 
-export const collections = { works, home, profile };
+export const collections = { works, projects, home, profile };

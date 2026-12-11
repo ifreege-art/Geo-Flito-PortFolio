@@ -1,14 +1,19 @@
 ---
 import { Picture } from 'astro:assets';
-import type { Tile } from '../lib/works';
+import type { ImageMetadata } from 'astro';
 import T from './T.astro';
-interface Props { tile: Tile; index: number; sizes: string; eager?: boolean }
-const { tile, index, sizes, eager = false } = Astro.props;
+// A gallery tile. `slides` (JSON) is set on the tile itself (ILLUSTRATION: one work = one carousel);
+// inside a WORKS project panel the carousel data lives on the panel and `index` picks the start slide.
+interface Props {
+  thumb: ImageMetadata | null; width: number; height: number; isVideo: boolean;
+  label: number; sizes: string; eager?: boolean; slides?: unknown; index?: number;
+}
+const { thumb, width, height, isVideo, label, sizes, eager = false, slides, index } = Astro.props;
 ---
-<button type="button" class="tile" data-lb data-media={JSON.stringify(tile.slides)}>
-  {tile.thumb
-    ? <Picture src={tile.thumb} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-    : <span class="tile-blank" style={`aspect-ratio:${tile.width}/${tile.height}`}></span>}
-  {tile.isVideo && <span class="play" aria-hidden="true"></span>}
-  <span class="sr-only"><T ja={`作品 ${index + 1} を拡大表示`} en={`View artwork ${index + 1}`} /></span>
+<button type="button" class="tile reveal" data-lb data-media={slides ? JSON.stringify(slides) : undefined} data-index={index} style={`--ar:${width / height}`}>
+  {thumb
+    ? <Picture src={thumb} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <span class="tile-blank" style={`aspect-ratio:${width}/${height}`}></span>}
+  {isVideo && <span class="play" aria-hidden="true"></span>}
+  <span class="sr-only"><T ja={`作品 ${label} を拡大表示`} en={`View artwork ${label}`} /></span>
 </button>
